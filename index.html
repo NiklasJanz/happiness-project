@@ -129,6 +129,8 @@
       cursor: pointer;
     }
     .next:hover { opacity: 0.9; }
+    .next[hidden], .end-note[hidden] { display: none; }
+    .end-note { margin-top: 24px; color: var(--muted); }
 
     /* Resources */
     section { padding: 56px 0; border-top: 1px solid var(--border); }
@@ -183,6 +185,7 @@
           </div>
 
           <button class="next" id="next">Another suggestion</button>
+          <p class="end-note" id="end-note" hidden>That's all for this mood. Pick another mood above, or ask the chatbot in the corner.</p>
         </div>
       </div>
     </div>
@@ -281,6 +284,7 @@
     const tryEl     = document.getElementById("try");
     const mediaEl   = document.getElementById("try-media");
     const nextBtn   = document.getElementById("next");
+    const endNote   = document.getElementById("end-note");
 
     let currentMood = null;
     let order = [];    // shuffled indexes of the current mood's suggestions
@@ -342,15 +346,15 @@
         tryEl.hidden = true;
         mediaEl.innerHTML = "";
       }
+
+      const isLast = position >= order.length - 1;
+      nextBtn.hidden = isLast;
+      endNote.hidden = !isLast;
     }
 
-    // Go through all suggestions without repeats, then reshuffle
+    // Go through all suggestions without repeats; after the last one, show a note instead of the button
     nextBtn.addEventListener("click", () => {
       position++;
-      if (position >= order.length) {
-        order = shuffle(order);
-        position = 0;
-      }
       showSuggestion();
     });
   </script>
