@@ -1,2 +1,377 @@
 <!DOCTYPE html>
-<html><body><h1>The Happiness Project</h1><p>Test</p></body></html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>The Happiness Project</title>
+  <style>
+    :root {
+      --bg: #f7f4ee;
+      --card: #ffffff;
+      --text: #2f3b35;
+      --muted: #6b766f;
+      --accent: #5f8a6e;
+      --border: #e2ddd3;
+      --placeholder: #ece8e0;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.6;
+    }
+
+    h1, h2, h3 { font-family: Georgia, "Times New Roman", serif; font-weight: normal; }
+
+    .wrap { max-width: 960px; margin: 0 auto; padding: 0 24px; }
+
+    /* Header */
+    header { border-bottom: 1px solid var(--border); }
+    header .wrap { display: flex; justify-content: space-between; align-items: center; height: 64px; }
+    .logo { font-family: Georgia, serif; font-size: 1.2rem; color: var(--text); text-decoration: none; }
+    nav a { color: var(--muted); text-decoration: none; margin-left: 24px; font-size: 0.95rem; }
+    nav a:hover { color: var(--accent); }
+
+    /* Intro */
+    .intro { padding: 56px 0 32px; }
+    .intro h1 { font-size: 2.4rem; line-height: 1.2; margin-bottom: 12px; }
+    .intro p { font-size: 1.1rem; color: var(--muted); max-width: 580px; }
+
+    /* Mood cards */
+    .checkin { padding-bottom: 64px; }
+    .checkin h2 { font-size: 1.6rem; margin-bottom: 16px; }
+
+    .moods {
+      display: grid;
+      grid-template-columns: repeat(5, 1fr);
+      gap: 12px;
+      margin-bottom: 28px;
+    }
+    .mood {
+      background: var(--card);
+      border: 2px solid var(--border);
+      border-radius: 14px;
+      padding: 8px;
+      cursor: pointer;
+      font: inherit;
+      color: var(--text);
+      text-align: center;
+      transition: border-color 0.15s;
+    }
+    .mood:hover { border-color: var(--muted); }
+    .mood.active { border-color: var(--accent); }
+    .mood-img {
+      aspect-ratio: 1 / 1;
+      border-radius: 10px;
+      background: var(--placeholder);
+      overflow: hidden;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: var(--muted);
+      font-size: 0.8rem;
+      margin-bottom: 8px;
+    }
+    .mood-img img { width: 100%; height: 100%; object-fit: cover; }
+    .mood-name { font-size: 0.95rem; text-transform: capitalize; }
+
+    /* Result */
+    .result {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      overflow: hidden;
+    }
+    .result[hidden] { display: none; }
+    .result-img {
+      aspect-ratio: 3 / 1;
+      background: var(--placeholder);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: var(--muted);
+    }
+    .result-img img { width: 100%; height: 100%; object-fit: cover; }
+    .result-body { padding: 28px; }
+    .result-body h3 { font-size: 1.4rem; margin-bottom: 12px; }
+    .suggestion { font-size: 1.1rem; max-width: 640px; }
+
+    .try {
+      margin-top: 24px;
+      padding-top: 20px;
+      border-top: 1px solid var(--border);
+    }
+    .try[hidden] { display: none; }
+    .try-label { font-size: 0.85rem; text-transform: uppercase; letter-spacing: 0.05em; color: var(--accent); margin-bottom: 8px; }
+    .try video, .try audio { width: 100%; max-width: 640px; border-radius: 10px; }
+    .media-placeholder {
+      max-width: 640px;
+      aspect-ratio: 16 / 9;
+      background: var(--placeholder);
+      border-radius: 10px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: var(--muted);
+    }
+
+    .next {
+      margin-top: 24px;
+      background: var(--accent);
+      color: #fff;
+      border: none;
+      border-radius: 999px;
+      padding: 10px 22px;
+      font: inherit;
+      cursor: pointer;
+    }
+    .next:hover { opacity: 0.9; }
+
+    /* Resources */
+    section { padding: 56px 0; border-top: 1px solid var(--border); }
+    section h2 { font-size: 1.6rem; margin-bottom: 8px; }
+    .lead { color: var(--muted); margin-bottom: 24px; }
+    .resources li { list-style: none; background: var(--card); border: 1px solid var(--border); border-radius: 12px; padding: 16px 20px; margin-bottom: 12px; }
+
+    /* Footer */
+    footer { border-top: 1px solid var(--border); padding: 32px 0 80px; color: var(--muted); font-size: 0.9rem; }
+    footer p + p { margin-top: 8px; }
+
+    @media (max-width: 700px) {
+      nav { display: none; }
+      .intro h1 { font-size: 2rem; }
+      .moods { grid-template-columns: repeat(3, 1fr); }
+      .result-img { aspect-ratio: 2 / 1; }
+    }
+  </style>
+</head>
+<body>
+
+  <header>
+    <div class="wrap">
+      <a href="#" class="logo">The Happiness Project</a>
+      <nav>
+        <a href="#checkin">Check in</a>
+        <a href="#resources">Resources</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="wrap">
+
+    <div class="intro">
+      <h1>Small things that make<br>a day a little better.</h1>
+      <p>A space for the De Anza community to slow down, check in with yourself, and find one small thing you can do today.</p>
+    </div>
+
+    <div class="checkin" id="checkin">
+      <h2>How are you feeling right now?</h2>
+      <div class="moods" id="moods"></div>
+
+      <div class="result" id="result" hidden aria-live="polite">
+        <div class="result-img" id="result-img"></div>
+        <div class="result-body">
+          <h3 id="result-title"></h3>
+          <p class="suggestion" id="suggestion"></p>
+
+          <div class="try" id="try" hidden>
+            <p class="try-label">Try this now</p>
+            <div id="try-media"></div>
+          </div>
+
+          <button class="next" id="next">Another suggestion</button>
+        </div>
+      </div>
+    </div>
+
+    <section id="resources">
+      <h2>Need more support?</h2>
+      <p class="lead">This site shares everyday wellbeing ideas. It is not a replacement for professional help.</p>
+      <ul class="resources">
+        <li>[De Anza support resource 1 + link]</li>
+        <li>[De Anza support resource 2 + link]</li>
+        <li>In an emergency, call or text <strong>988</strong> (Suicide &amp; Crisis Lifeline) or call <strong>911</strong>.</li>
+      </ul>
+    </section>
+
+  </main>
+
+  <footer>
+    <div class="wrap">
+      <p>The Happiness Project · Team 3 · CIS D007 Intro to AI, De Anza College</p>
+      <p>Cathy Skrbina · Niklas Janz · Jay Chang · Kirk Baranawski · Ayame Gamboa</p>
+      <p>Have a question? Use the chat in the bottom right corner.</p>
+    </div>
+  </footer>
+
+  <script>
+    // =========================================================
+    // CONTENT — replace the placeholders when the team sends their parts
+    //   image:  Kirk's picture for the mood, e.g. "images/stressed.jpg"
+    //   text:   Cathy's suggestion (~50 words)
+    //   media:  optional clip from Ayame, e.g. { type: "video", src: "media/breathing.mp4" }
+    //           use type "audio" for mp3 files. src: null shows a placeholder.
+    // =========================================================
+    const moods = [
+      {
+        name: "stressed",
+        title: "Feeling stressed",
+        image: null,
+        suggestions: [
+          { text: "[Placeholder] Put your phone away for five minutes. Breathe in for four counts, hold for four, and breathe out for six. Repeat until the timer is up.",
+            media: { type: "video", src: null } },
+          { text: "[Placeholder] Write down the three things on your mind. Pick the smallest one and do only that next." },
+          { text: "[Placeholder] Step outside and walk for ten minutes without headphones. Notice five things you can see." }
+        ]
+      },
+      {
+        name: "tired",
+        title: "Feeling tired",
+        image: null,
+        suggestions: [
+          { text: "[Placeholder] Drink a full glass of water and open a window. A little fresh air can help more than another coffee.",
+            media: { type: "video", src: null } },
+          { text: "[Placeholder] Stand up and stretch for two minutes: arms up, shoulders back, a slow neck roll." },
+          { text: "[Placeholder] If you can, take a 15-minute break with no screen. Close your eyes or look outside." }
+        ]
+      },
+      {
+        name: "low",
+        title: "Feeling low",
+        image: null,
+        suggestions: [
+          { text: "[Placeholder] Send a short message to someone you like. It doesn't have to be deep, just hello." },
+          { text: "[Placeholder] Go somewhere with daylight for a few minutes, even if it's just a window seat." },
+          { text: "[Placeholder] Do one small kind thing for yourself today: a favorite snack, a song you love, a warm shower." }
+        ]
+      },
+      {
+        name: "okay",
+        title: "Feeling okay",
+        image: null,
+        suggestions: [
+          { text: "[Placeholder] Write down one thing that went well today, however small." },
+          { text: "[Placeholder] Take a short walk around campus and try a path you don't usually take." },
+          { text: "[Placeholder] Tidy one small space, like your desk or your bag. It makes the next hour easier." }
+        ]
+      },
+      {
+        name: "good",
+        title: "Feeling good",
+        image: null,
+        suggestions: [
+          { text: "[Placeholder] Share it: tell a friend or classmate something you appreciate about them." },
+          { text: "[Placeholder] Use the energy for something you've been putting off. Even ten minutes counts." },
+          { text: "[Placeholder] Notice what made today good, so you can do more of it." }
+        ]
+      }
+    ];
+
+    // =========================================================
+    // LOGIC
+    // =========================================================
+    const moodsEl   = document.getElementById("moods");
+    const resultEl  = document.getElementById("result");
+    const imgEl     = document.getElementById("result-img");
+    const titleEl   = document.getElementById("result-title");
+    const textEl    = document.getElementById("suggestion");
+    const tryEl     = document.getElementById("try");
+    const mediaEl   = document.getElementById("try-media");
+    const nextBtn   = document.getElementById("next");
+
+    let currentMood = null;
+    let order = [];    // shuffled indexes of the current mood's suggestions
+    let position = 0;  // where we are in that order
+
+    function shuffle(list) {
+      const copy = list.slice();
+      for (let i = copy.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [copy[i], copy[j]] = [copy[j], copy[i]];
+      }
+      return copy;
+    }
+
+    function imageOrPlaceholder(src, label) {
+      return src ? `<img src="${src}" alt="${label}">` : `[${label}]`;
+    }
+
+    // Build the 5 mood cards
+    moods.forEach(mood => {
+      const btn = document.createElement("button");
+      btn.className = "mood";
+      btn.innerHTML = `
+        <div class="mood-img">${imageOrPlaceholder(mood.image, "Image: " + mood.name)}</div>
+        <div class="mood-name">${mood.name}</div>`;
+      btn.addEventListener("click", () => selectMood(mood, btn));
+      moodsEl.appendChild(btn);
+    });
+
+    function selectMood(mood, btn) {
+      document.querySelectorAll(".mood").forEach(b => b.classList.remove("active"));
+      btn.classList.add("active");
+
+      currentMood = mood;
+      order = shuffle(mood.suggestions.map((_, i) => i));
+      position = 0;
+
+      imgEl.innerHTML = imageOrPlaceholder(mood.image, "Image: " + mood.name);
+      titleEl.textContent = mood.title;
+      resultEl.hidden = false;
+      showSuggestion();
+      resultEl.scrollIntoView({ behavior: "smooth", block: "nearest" });
+    }
+
+    function showSuggestion() {
+      const s = currentMood.suggestions[order[position]];
+      textEl.textContent = s.text;
+
+      if (s.media) {
+        tryEl.hidden = false;
+        if (!s.media.src) {
+          mediaEl.innerHTML = `<div class="media-placeholder">[Clip from Ayame]</div>`;
+        } else if (s.media.type === "audio") {
+          mediaEl.innerHTML = `<audio controls src="${s.media.src}"></audio>`;
+        } else {
+          mediaEl.innerHTML = `<video controls src="${s.media.src}"></video>`;
+        }
+      } else {
+        tryEl.hidden = true;
+        mediaEl.innerHTML = "";
+      }
+    }
+
+    // Go through all suggestions without repeats, then reshuffle
+    nextBtn.addEventListener("click", () => {
+      position++;
+      if (position >= order.length) {
+        order = shuffle(order);
+        position = 0;
+      }
+      showSuggestion();
+    });
+  </script>
+
+  <!-- Voiceflow chatbot by Jay -->
+  <script type="text/javascript">
+    (function(d, t) {
+      var v = d.createElement(t), s = d.getElementsByTagName(t)[0];
+      v.onload = function() {
+        window.voiceflow.chat.load({
+          verify: { projectID: '6b10c654fa8c4a13c09e8d2c' },
+          url: 'https://general-runtime.voiceflow.com',
+          voice: {
+            url: 'https://runtime-api.voiceflow.com'
+          },
+          environmentID: 'main',
+          versionVariant: 'published'
+        });
+      }
+      v.src = 'https://cdn.voiceflow.com/widget-next/bundle.mjs'; v.type = 'text/javascript'; s.parentNode.insertBefore(v, s);
+    })(document, 'script');
+  </script>
+</body>
+</html>
