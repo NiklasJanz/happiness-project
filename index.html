@@ -136,7 +136,13 @@
     section { padding: 56px 0; border-top: 1px solid var(--border); }
     section h2 { font-size: 1.6rem; margin-bottom: 8px; }
     .lead { color: var(--muted); margin-bottom: 24px; }
-    .resources li { list-style: none; background: var(--card); border: 1px solid var(--border); border-radius: 12px; padding: 16px 20px; margin-bottom: 12px; }
+    .resources { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; margin-bottom: 24px; }
+    .resources li { list-style: none; background: var(--card); border: 1px solid var(--border); border-radius: 12px; padding: 20px; display: flex; flex-direction: column; gap: 6px; }
+    .resources strong { font-weight: 600; }
+    .resources .info { color: var(--muted); font-size: 0.95rem; flex: 1; }
+    .resources a { color: var(--accent); font-size: 0.95rem; }
+    .emergency { color: var(--muted); font-size: 0.95rem; }
+    .emergency strong { color: var(--text); }
 
     /* Footer */
     footer { border-top: 1px solid var(--border); padding: 32px 0 80px; color: var(--muted); font-size: 0.9rem; }
@@ -147,6 +153,7 @@
       .intro h1 { font-size: 2rem; }
       .moods { grid-template-columns: repeat(3, 1fr); }
       .result-img { aspect-ratio: 2 / 1; }
+      .resources { grid-template-columns: 1fr; }
     }
   </style>
 </head>
@@ -194,11 +201,23 @@
       <h2>Need more support?</h2>
       <p class="lead">This site shares everyday wellbeing ideas. It is not a replacement for professional help.</p>
       <ul class="resources">
-        <li><strong>Mental Health &amp; Wellness Center (MHWC)</strong> – free individual therapy, support groups and workshops for enrolled De Anza students. RSS 258 · 408-864-8868 · <a href="https://www.deanza.edu/mhwc/" target="_blank" rel="noopener">deanza.edu/mhwc</a></li>
-        <li><strong>Uwill</strong> – free online therapy for Foothill-De Anza students, including evenings and weekends. <a href="https://www.deanza.edu/resources/uwill.html" target="_blank" rel="noopener">Learn more</a></li>
-        <li><strong>Student Health Services</strong> – nurse practitioner visits, basic care and health resources. Campus Center, lower level. <a href="https://www.deanza.edu/healthservices/" target="_blank" rel="noopener">deanza.edu/healthservices</a></li>
-        <li>In an emergency, call or text <strong>988</strong> (Suicide &amp; Crisis Lifeline) or call <strong>911</strong>.</li>
+        <li>
+          <strong>Mental Health &amp; Wellness Center</strong>
+          <span class="info">Free therapy, support groups and workshops for enrolled students. RSS 258 · 408-864-8868</span>
+          <a href="https://www.deanza.edu/mhwc/" target="_blank" rel="noopener">deanza.edu/mhwc</a>
+        </li>
+        <li>
+          <strong>Uwill</strong>
+          <span class="info">Free online therapy for Foothill-De Anza students, also evenings and weekends.</span>
+          <a href="https://www.deanza.edu/resources/uwill.html" target="_blank" rel="noopener">Learn more</a>
+        </li>
+        <li>
+          <strong>Student Health Services</strong>
+          <span class="info">Nurse practitioner visits and basic care. Campus Center, lower level.</span>
+          <a href="https://www.deanza.edu/healthservices/" target="_blank" rel="noopener">deanza.edu/healthservices</a>
+        </li>
       </ul>
+      <p class="emergency">In an emergency, call or text <strong>988</strong> (Suicide &amp; Crisis Lifeline) or call <strong>911</strong>.</p>
     </section>
 
   </main>
