@@ -225,70 +225,71 @@
   <footer>
     <div class="wrap">
       <p>The Happiness Project · Team 3 · CIS D007 Intro to AI, De Anza College</p>
-      <p>Cathy Skrbina · Jay Chang · Kirk Baranawski · Ayame Gamboa · Niklas Janz</p>
       <p>Have a question? Use the chat in the bottom right corner.</p>
     </div>
   </footer>
 
   <script>
     // =========================================================
-    // CONTENT — replace the placeholders when the team sends their parts
-    //   image:  Kirk's picture for the mood, e.g. "images/stressed.jpg"
-    //   text:   Cathy's suggestion (~50 words)
-    //   media:  optional clip from Ayame, e.g. { type: "video", src: "media/breathing.mp4" }
-    //           use type "audio" for mp3 files. src: null shows a placeholder.
+    // CONTENT
+    //   image: picture for the mood, e.g. "images/stressed.jpg" (null = grey placeholder)
+    //   media: optional video/audio shown with every suggestion of that mood
+    //          e.g. { type: "video", src: "media/Tired.mp4" }, use type "audio" for mp3
     // =========================================================
     const moods = [
       {
         name: "stressed",
         title: "Feeling stressed",
         image: null,
+        media: null,
         suggestions: [
-          { text: "[Placeholder] Put your phone away for five minutes. Breathe in for four counts, hold for four, and breathe out for six. Repeat until the timer is up.",
-            media: { type: "video", src: null } },
-          { text: "[Placeholder] Write down the three things on your mind. Pick the smallest one and do only that next." },
-          { text: "[Placeholder] Step outside and walk for ten minutes without headphones. Notice five things you can see." }
+          { text: "Name the exact stressor: overwhelm, a deadline, or unclear expectations. Write every task down, circle the single most important one, and work on it for fifteen minutes. Moving worries from your head onto paper shrinks them and restores a sense of control." },
+          { text: "Take a short physical reset. Walk outside, stretch, or do slow breathing for five minutes, exhaling longer than you inhale. Exercise and talking with others are among the coping methods students rate as most effective. Do this between tasks, not instead of them." },
+          { text: "Ask for clarity or flexibility early. Email the professor, supervisor or colleague about extensions, priorities or expectations before the pressure peaks. Predictability and structure ease stress. If stress stays unmanageable, contact campus counseling or your employee assistance program." }
         ]
       },
       {
         name: "tired",
         title: "Feeling tired",
         image: null,
+        media: { type: "video", src: "media/Tired.mp4" },
         suggestions: [
-          { text: "[Placeholder] Drink a full glass of water and open a window. A little fresh air can help more than another coffee.",
-            media: { type: "video", src: null } },
-          { text: "[Placeholder] Stand up and stretch for two minutes: arms up, shoulders back, a slow neck roll." },
-          { text: "[Placeholder] If you can, take a 15-minute break with no screen. Close your eyes or look outside." }
+          { text: "Work out which kind of tired you are: sleepy, drained or bored. If you're sleepy, protect a consistent bedtime tonight, limit late caffeine, and keep screens out of bed. If you're drained, you need recovery, not more pushing." },
+          { text: "Schedule restoration into the day. Take a ten-minute walk in daylight, drink water, eat a real meal, and do your hardest task when your energy peaks. A short nap of twenty minutes or less can help without wrecking nighttime sleep." },
+          { text: "Cut one nonessential commitment this week and say so plainly: \"I'm at capacity.\" If exhaustion lasts weeks despite rest, or comes with sadness or loss of interest, see a health provider or counselor. Fatigue can signal burnout or depression." }
         ]
       },
       {
         name: "low",
         title: "Feeling low",
         image: null,
+        media: null,
         suggestions: [
-          { text: "[Placeholder] Send a short message to someone you like. It doesn't have to be deep, just hello." },
-          { text: "[Placeholder] Go somewhere with daylight for a few minutes, even if it's just a window seat." },
-          { text: "[Placeholder] Do one small kind thing for yourself today: a favorite snack, a song you love, a warm shower." }
+          { text: "Treat the feeling kindly and specifically. Say, \"I feel discouraged and lonely,\" rather than \"I'm bad.\" Then do one small, doable action: shower, step outside, or eat something. Low mood shrinks motivation, so begin with tiny steps rather than waiting to feel ready." },
+          { text: "Reach out to one person today, even briefly. Text a friend, join a study session, or chat with a colleague. Low moods push toward withdrawal, which usually deepens them. Spending time with family and friends is rated highly for resilience. You needn't explain everything." },
+          { text: "Use support if the mood lingers beyond about two weeks, or if it includes hopelessness or thoughts of self-harm. Contact campus counseling, your employee assistance program, or your doctor. In the US, call or text 988 anytime. Asking early is a strength." }
         ]
       },
       {
         name: "okay",
         title: "Feeling okay",
         image: null,
+        media: { type: "video", src: "media/Okay.mp4" },
         suggestions: [
-          { text: "[Placeholder] Write down one thing that went well today, however small." },
-          { text: "[Placeholder] Take a short walk around campus and try a path you don't usually take." },
-          { text: "[Placeholder] Tidy one small space, like your desk or your bag. It makes the next hour easier." }
+          { text: "Check in with curiosity rather than skipping past it. Ask yourself whether \"okay\" means calm and settled, or numb and guarded. Take two minutes to notice your body, energy and thoughts. That awareness helps you catch drift toward stress or low mood early." },
+          { text: "Use steady days to build your foundation: regular sleep, meals, movement, and time with people you like. These habits buffer you when harder weeks arrive. Prepare ahead by organizing next week's tasks and tidying your space, so future stress meets a ready system." },
+          { text: "Add one small bit of meaning or enjoyment. Learn something just for interest, call a friend, or take a different route outside. \"Okay\" is a good baseline, and a little intentional nourishment can lift it. If \"okay\" feels flat for weeks, mention it to someone." }
         ]
       },
       {
         name: "good",
         title: "Feeling good",
         image: null,
+        media: null,
         suggestions: [
-          { text: "[Placeholder] Share it: tell a friend or classmate something you appreciate about them." },
-          { text: "[Placeholder] Use the energy for something you've been putting off. Even ten minutes counts." },
-          { text: "[Placeholder] Notice what made today good, so you can do more of it." }
+          { text: "Savor it deliberately. Pause for a minute and notice what is going well and why. Share the news with someone or jot it in a journal. Naming specific positive feelings, like gratitude, pride or ease, strengthens them and gives you something to recall later." },
+          { text: "Spend the energy wisely. Tackle a task you've been avoiding, start the big project early, or plan ahead for busier weeks. Avoid overcommitting just because you feel capable now. Good days are best used to build momentum while keeping your usual sleep and breaks." },
+          { text: "Pass it on. Check on a classmate or colleague, thank a mentor, or offer help with notes, a project or a meeting. Faculty and staff who build relationships and show empathy make others feel more at ease. Connection also reinforces your own wellbeing." }
         ]
       }
     ];
@@ -353,14 +354,15 @@
       const s = currentMood.suggestions[order[position]];
       textEl.textContent = s.text;
 
-      if (s.media) {
+      const media = s.media || currentMood.media;
+      if (media) {
         tryEl.hidden = false;
-        if (!s.media.src) {
-          mediaEl.innerHTML = `<div class="media-placeholder">[Clip from Ayame]</div>`;
-        } else if (s.media.type === "audio") {
-          mediaEl.innerHTML = `<audio controls src="${s.media.src}"></audio>`;
+        if (!media.src) {
+          mediaEl.innerHTML = `<div class="media-placeholder">[Clip]</div>`;
+        } else if (media.type === "audio") {
+          mediaEl.innerHTML = `<audio controls src="${media.src}"></audio>`;
         } else {
-          mediaEl.innerHTML = `<video controls src="${s.media.src}"></video>`;
+          mediaEl.innerHTML = `<video controls playsinline src="${media.src}"></video>`;
         }
       } else {
         tryEl.hidden = true;
@@ -379,7 +381,7 @@
     });
   </script>
 
-  <!-- Voiceflow chatbot by Jay -->
+  <!-- Voiceflow chatbot -->
   <script type="text/javascript">
     (function(d, t) {
       var v = d.createElement(t), s = d.getElementsByTagName(t)[0];
