@@ -87,7 +87,7 @@
     }
     .result[hidden] { display: none; }
     .result-img {
-      aspect-ratio: 3 / 1;
+      height: 140px;
       background: var(--placeholder);
       display: flex;
       align-items: center;
@@ -99,15 +99,13 @@
     .result-body h3 { font-size: 1.4rem; margin-bottom: 12px; }
     .suggestion { font-size: 1.1rem; max-width: 640px; }
 
-    .try {
-      margin-top: 24px;
-      padding-top: 20px;
-      border-top: 1px solid var(--border);
-    }
+    .content { display: flex; gap: 32px; align-items: flex-start; }
+    .content .suggestion { flex: 1; }
+    .try { flex-shrink: 0; }
     .try[hidden] { display: none; }
     .try-label { font-size: 0.85rem; text-transform: uppercase; letter-spacing: 0.05em; color: var(--accent); margin-bottom: 8px; }
-    .try video { display: block; height: 420px; max-height: 70vh; width: auto; max-width: 100%; border-radius: 10px; background: #000; }
-    .try audio { width: 100%; max-width: 640px; }
+    .try video { display: block; height: min(360px, 48vh); width: auto; max-width: 100%; border-radius: 10px; background: #000; }
+    .try audio { width: 320px; max-width: 100%; }
     .media-placeholder {
       max-width: 640px;
       aspect-ratio: 16 / 9;
@@ -153,7 +151,8 @@
       nav { display: none; }
       .intro h1 { font-size: 2rem; }
       .moods { grid-template-columns: repeat(3, 1fr); }
-      .result-img { aspect-ratio: 2 / 1; }
+      .result-img { height: 110px; }
+      .content { flex-direction: column; gap: 16px; }
       .resources { grid-template-columns: 1fr; }
     }
   </style>
@@ -185,11 +184,13 @@
         <div class="result-img" id="result-img"></div>
         <div class="result-body">
           <h3 id="result-title"></h3>
-          <p class="suggestion" id="suggestion"></p>
+          <div class="content">
+            <p class="suggestion" id="suggestion"></p>
 
-          <div class="try" id="try" hidden>
-            <p class="try-label">Try this now</p>
-            <div id="try-media"></div>
+            <div class="try" id="try" hidden>
+              <p class="try-label">Try this now</p>
+              <div id="try-media"></div>
+            </div>
           </div>
 
           <button class="next" id="next">Another suggestion</button>
