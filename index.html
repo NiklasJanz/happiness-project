@@ -106,7 +106,8 @@
     }
     .try[hidden] { display: none; }
     .try-label { font-size: 0.85rem; text-transform: uppercase; letter-spacing: 0.05em; color: var(--accent); margin-bottom: 8px; }
-    .try video, .try audio { width: 100%; max-width: 640px; border-radius: 10px; }
+    .try video { display: block; height: 420px; max-height: 70vh; width: auto; max-width: 100%; border-radius: 10px; background: #000; }
+    .try audio { width: 100%; max-width: 640px; }
     .media-placeholder {
       max-width: 640px;
       aspect-ratio: 16 / 9;
@@ -233,7 +234,7 @@
     // =========================================================
     // CONTENT
     //   image: picture for the mood, e.g. "images/stressed.jpg" (null = grey placeholder)
-    //   media: optional video/audio shown with every suggestion of that mood
+    //   media: optional video/audio, added as one extra suggestion for that mood
     //          e.g. { type: "video", src: "media/Tired.mp4" }, use type "audio" for mp3
     // =========================================================
     const moods = [
@@ -308,6 +309,7 @@
     const endNote   = document.getElementById("end-note");
 
     let currentMood = null;
+    let items = [];    // the current mood's suggestions (+ its clip as one extra item)
     let order = [];    // shuffled indexes of the current mood's suggestions
     let position = 0;  // where we are in that order
 
@@ -340,7 +342,11 @@
       btn.classList.add("active");
 
       currentMood = mood;
-      order = shuffle(mood.suggestions.map((_, i) => i));
+      items = mood.suggestions.slice();
+      if (mood.media) {
+        items.push({ text: "Take a minute for yourself and watch this short clip.", media: mood.media });
+      }
+      order = shuffle(items.map((_, i) => i));
       position = 0;
 
       imgEl.innerHTML = imageOrPlaceholder(mood.image, "Image: " + mood.name);
@@ -351,10 +357,10 @@
     }
 
     function showSuggestion() {
-      const s = currentMood.suggestions[order[position]];
+      const s = items[order[position]];
       textEl.textContent = s.text;
 
-      const media = s.media || currentMood.media;
+      const media = s.media;
       if (media) {
         tryEl.hidden = false;
         if (!media.src) {
@@ -362,7 +368,7 @@
         } else if (media.type === "audio") {
           mediaEl.innerHTML = `<audio controls src="${media.src}"></audio>`;
         } else {
-          mediaEl.innerHTML = `<video controls playsinline src="${media.src}"></video>`;
+          mediaEl.innerHTML = `<video controls playsinline preload="metadata" src="${media.src}"></video>`;
         }
       } else {
         tryEl.hidden = true;
