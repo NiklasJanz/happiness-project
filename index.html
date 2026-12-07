@@ -117,19 +117,26 @@
       color: var(--muted);
     }
 
-    .next {
-      margin-top: 24px;
+    .nav { display: flex; align-items: center; gap: 12px; margin-top: 24px; flex-wrap: wrap; }
+    .arrow {
+      width: 44px; height: 44px;
+      border-radius: 50%;
+      border: none;
       background: var(--accent);
       color: #fff;
-      border: none;
-      border-radius: 999px;
-      padding: 10px 22px;
-      font: inherit;
+      font-size: 1.5rem; line-height: 1;
       cursor: pointer;
     }
-    .next:hover { opacity: 0.9; }
-    .next[hidden], .end-note[hidden] { display: none; }
-    .end-note { margin-top: 24px; color: var(--muted); }
+    .arrow:hover { opacity: 0.9; }
+    .arrow:disabled { background: var(--border); color: var(--muted); cursor: default; opacity: 1; }
+    .chat-link {
+      margin-left: 8px;
+      background: none; border: 1px solid var(--accent); color: var(--accent);
+      border-radius: 999px; padding: 9px 18px; font: inherit; cursor: pointer;
+    }
+    .chat-link:hover { background: var(--accent); color: #fff; }
+    .end-note[hidden] { display: none; }
+    .end-note { margin-top: 16px; color: var(--muted); }
 
     /* Resources */
     section { padding: 56px 0; border-top: 1px solid var(--border); }
@@ -199,8 +206,12 @@
             </div>
           </div>
 
-          <button class="next" id="next">Another suggestion</button>
-          <p class="end-note" id="end-note" hidden>That's all for this mood. Pick another mood above, or ask the chatbot in the corner.</p>
+          <div class="nav">
+            <button class="arrow" id="prev" aria-label="Previous suggestion" title="Previous suggestion">&lsaquo;</button>
+            <button class="arrow" id="next" aria-label="Next suggestion" title="Next suggestion">&rsaquo;</button>
+            <button class="chat-link" id="open-chat">Ask our chatbot</button>
+          </div>
+          <p class="end-note" id="end-note" hidden>You've seen all suggestions for this mood. Pick another mood above, or ask our chatbot.</p>
         </div>
       </div>
     </div>
@@ -326,6 +337,8 @@
     const tryEl     = document.getElementById("try");
     const mediaEl   = document.getElementById("try-media");
     const nextBtn   = document.getElementById("next");
+    const prevBtn   = document.getElementById("prev");
+    const chatBtn   = document.getElementById("open-chat");
     const endNote   = document.getElementById("end-note");
 
     let currentMood = null;
@@ -364,7 +377,7 @@
       currentMood = mood;
       items = mood.suggestions.slice();
       if (mood.media) {
-        items.push({ text: "Take a minute for yourself and watch this short clip.", media: mood.media });
+        items.push({ text: "Take a short pause and watch this clip.", media: mood.media });
       }
       order = shuffle(items.map((_, i) => i));
       position = 0;
@@ -396,14 +409,22 @@
       }
 
       const isLast = position >= order.length - 1;
-      nextBtn.hidden = isLast;
+      nextBtn.disabled = isLast;
+      prevBtn.disabled = position === 0;
       endNote.hidden = !isLast;
     }
 
     // Go through all suggestions without repeats; after the last one, show a note instead of the button
     nextBtn.addEventListener("click", () => {
-      position++;
-      showSuggestion();
+      if (position < order.length - 1) { position++; showSuggestion(); }
+    });
+    prevBtn.addEventListener("click", () => {
+      if (position > 0) { position--; showSuggestion(); }
+    });
+
+    // Opens the Voiceflow chat widget (bottom right)
+    chatBtn.addEventListener("click", () => {
+      if (window.voiceflow && window.voiceflow.chat) window.voiceflow.chat.open();
     });
   </script>
 
