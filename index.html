@@ -39,10 +39,12 @@
     .intro { padding: 56px 0 32px; }
     .intro h1 { font-size: 2.4rem; line-height: 1.2; margin-bottom: 12px; }
     .intro p { font-size: 1.1rem; color: var(--muted); max-width: 580px; }
+    .intro p + p { margin-top: 10px; }
 
     /* Mood cards */
     .checkin { padding-bottom: 64px; }
-    .checkin h2 { font-size: 1.6rem; margin-bottom: 16px; }
+    .checkin h2 { font-size: 1.6rem; margin-bottom: 4px; }
+    .checkin .lead { color: var(--muted); margin-bottom: 16px; }
 
     .moods {
       display: grid;
@@ -94,7 +96,8 @@
       justify-content: center;
       color: var(--muted);
     }
-    .result-img img { width: 100%; height: 100%; object-fit: cover; }
+    .result-img img { width: 100%; height: 100%; object-fit: contain; }
+    .result-img:has(img), .mood-img:has(img) { background: #fff; }
     .result-body { padding: 28px; }
     .result-body h3 { font-size: 1.4rem; margin-bottom: 12px; }
     .suggestion { font-size: 1.1rem; max-width: 640px; }
@@ -140,6 +143,12 @@
     .emergency { color: var(--muted); font-size: 0.95rem; }
     .emergency strong { color: var(--text); }
 
+    /* Basics */
+    .basics { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; }
+    .basics li { list-style: none; background: var(--card); border: 1px solid var(--border); border-radius: 12px; padding: 20px; display: flex; flex-direction: column; gap: 6px; }
+    .basics strong { font-weight: 600; }
+    .basics span { color: var(--muted); font-size: 0.95rem; }
+
     /* Footer */
     footer { border-top: 1px solid var(--border); padding: 32px 0 80px; color: var(--muted); font-size: 0.9rem; }
     footer p + p { margin-top: 8px; }
@@ -149,7 +158,7 @@
       .intro h1 { font-size: 2rem; }
       .moods { grid-template-columns: repeat(3, 1fr); }
       .result-img { height: 110px; }
-      .resources { grid-template-columns: 1fr; }
+      .resources, .basics { grid-template-columns: 1fr; }
     }
   </style>
 </head>
@@ -169,11 +178,13 @@
 
     <div class="intro">
       <h1>Small things that make<br>a day a little better.</h1>
-      <p>A space for the De Anza community to slow down, check in with yourself, and find one small thing you can do today.</p>
+      <p>College can be exciting, exhausting, lonely, and wonderful, sometimes all in the same afternoon. You don't have to have it all figured out here.</p>
+      <p>This is a quiet place to notice how you're doing and find one small thing to try. No sign-ups, no scores.</p>
     </div>
 
     <div class="checkin" id="checkin">
       <h2>How are you feeling right now?</h2>
+      <p class="lead">Pick whichever is closest. There are no wrong answers, and you can change your mind.</p>
       <div class="moods" id="moods"></div>
 
       <div class="result" id="result" hidden aria-live="polite">
@@ -194,9 +205,22 @@
       </div>
     </div>
 
+    <section id="basics">
+      <h2>The small stuff counts</h2>
+      <p class="lead">You don't need a full life overhaul. Often the basics, done a little more kindly, shift how a day feels.</p>
+      <ul class="basics">
+        <li><strong>Sleep, when you can</strong><span>Even a steadier wake-up time helps. All-nighters borrow energy from tomorrow, and the interest is steep.</span></li>
+        <li><strong>Eat something real</strong><span>Low blood sugar mimics anxiety and gloom. A snack and a glass of water are a legitimate first step.</span></li>
+        <li><strong>Move for ten minutes</strong><span>A walk between classes counts. Fresh air and daylight do more than they get credit for.</span></li>
+        <li><strong>Text one person</strong><span>"Hey, thinking of you" is enough. Connection doesn't have to be a big conversation.</span></li>
+        <li><strong>Put the phone down</strong><span>Comparing your behind-the-scenes to everyone's highlight reel is a losing game. Try a short break.</span></li>
+        <li><strong>Ask for flexibility</strong><span>Professors, advisors, and deans hear "I'm struggling" more than you'd think, and extensions are often possible.</span></li>
+      </ul>
+    </section>
+
     <section id="resources">
       <h2>Need more support?</h2>
-      <p class="lead">This site shares everyday wellbeing ideas. It is not a replacement for professional help.</p>
+      <p class="lead">Reaching out is a strength, not a failure. Everyone needs backup sometimes, and there are people whose whole job is to be that backup. This site shares everyday wellbeing ideas and is not a replacement for professional help.</p>
       <ul class="resources">
         <li>
           <strong>Mental Health &amp; Wellness Center</strong>
@@ -237,8 +261,8 @@
       {
         name: "stressed",
         title: "Feeling stressed",
-        image: null,
-        media: null,
+        image: "images/stressed.jpg",
+        media: { type: "video", src: "media/StressPeace.mp4" },
         suggestions: [
           { text: "Name the exact stressor: overwhelm, a deadline, or unclear expectations. Write every task down, circle the single most important one, and work on it for fifteen minutes. Moving worries from your head onto paper shrinks them and restores a sense of control." },
           { text: "Take a short physical reset. Walk outside, stretch, or do slow breathing for five minutes, exhaling longer than you inhale. Exercise and talking with others are among the coping methods students rate as most effective. Do this between tasks, not instead of them." },
@@ -248,8 +272,8 @@
       {
         name: "tired",
         title: "Feeling tired",
-        image: null,
-        media: { type: "video", src: "media/Tired.mp4" },
+        image: "images/tired.jpg",
+        media: { type: "video", src: "media/TiredRefresh.mp4" },
         suggestions: [
           { text: "Work out which kind of tired you are: sleepy, drained or bored. If you're sleepy, protect a consistent bedtime tonight, limit late caffeine, and keep screens out of bed. If you're drained, you need recovery, not more pushing." },
           { text: "Schedule restoration into the day. Take a ten-minute walk in daylight, drink water, eat a real meal, and do your hardest task when your energy peaks. A short nap of twenty minutes or less can help without wrecking nighttime sleep." },
@@ -259,8 +283,8 @@
       {
         name: "low",
         title: "Feeling low",
-        image: null,
-        media: null,
+        image: "images/low.jpg",
+        media: { type: "video", src: "media/LowUplifted.mp4" },
         suggestions: [
           { text: "Treat the feeling kindly and specifically. Say, \"I feel discouraged and lonely,\" rather than \"I'm bad.\" Then do one small, doable action: shower, step outside, or eat something. Low mood shrinks motivation, so begin with tiny steps rather than waiting to feel ready." },
           { text: "Reach out to one person today, even briefly. Text a friend, join a study session, or chat with a colleague. Low moods push toward withdrawal, which usually deepens them. Spending time with family and friends is rated highly for resilience. You needn't explain everything." },
@@ -270,8 +294,8 @@
       {
         name: "okay",
         title: "Feeling okay",
-        image: null,
-        media: { type: "video", src: "media/Okay.mp4" },
+        image: "images/okay.jpg",
+        media: { type: "video", src: "media/OkayJoy.mp4" },
         suggestions: [
           { text: "Check in with curiosity rather than skipping past it. Ask yourself whether \"okay\" means calm and settled, or numb and guarded. Take two minutes to notice your body, energy and thoughts. That awareness helps you catch drift toward stress or low mood early." },
           { text: "Use steady days to build your foundation: regular sleep, meals, movement, and time with people you like. These habits buffer you when harder weeks arrive. Prepare ahead by organizing next week's tasks and tidying your space, so future stress meets a ready system." },
@@ -281,8 +305,8 @@
       {
         name: "good",
         title: "Feeling good",
-        image: null,
-        media: null,
+        image: "images/good.jpg",
+        media: { type: "video", src: "media/GoodThrive.mp4" },
         suggestions: [
           { text: "Savor it deliberately. Pause for a minute and notice what is going well and why. Share the news with someone or jot it in a journal. Naming specific positive feelings, like gratitude, pride or ease, strengthens them and gives you something to recall later." },
           { text: "Spend the energy wisely. Tackle a task you've been avoiding, start the big project early, or plan ahead for busier weeks. Avoid overcommitting just because you feel capable now. Good days are best used to build momentum while keeping your usual sleep and breaks." },
